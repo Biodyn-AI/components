@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\caption{\textbf{Predicting score error on Wikipedia.} Each row covers 9,472 combinations from 64 articles. The first five numbers are error factors. Lower is better. The control (C) gains one feature at a time, balance ($b$), strength outside the largest edit (rest) or normalized sum (sum). The simple rule uses $0.948\,U$. The final column compares the control with the regression adding $b$, with a paired 95\% interval.}
+\label{tab:scale}
+\centering\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrc@{}}
+\toprule
+Model & C & C+$b$ & C+rest & C+sum & Simple & Ratio [95\% interval]\\
+\midrule
+GPT-2 small & 1.708 & 1.494 & 1.492 & 1.486 & 1.862 & 1.143 [1.124, 1.168]\\
+Pythia-410M & 1.535 & 1.358 & 1.361 & 1.368 & 1.817 & 1.130 [1.106, 1.160]\\
+SmolLM2-360M & 1.625 & 1.327 & 1.331 & 1.360 & 2.029 & 1.225 [1.187, 1.267]\\
+Qwen3-0.6B & 1.481 & 1.312 & 1.317 & 1.321 & 1.947 & 1.129 [1.110, 1.147]\\
+\bottomrule
+\end{tabular}
+\end{table}

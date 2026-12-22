@@ -1,0 +1,188 @@
+{
+  "seed": 1105,
+  "draws": 2000,
+  "fits": {
+    "head_2_control": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 106.90144888290631
+    },
+    "head_2_augmented": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 112.89233186204085
+    },
+    "head_4_control": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 100.01878822445046
+    },
+    "head_4_augmented": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 104.62729515979181
+    },
+    "head_8_control": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 832.9244158434913
+    },
+    "head_8_augmented": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 856.9456885876245
+    },
+    "group_2_control": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 76.09895892559688
+    },
+    "group_2_augmented": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 83.0227985061759
+    },
+    "group_4_control": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 71.10435400886153
+    },
+    "group_4_augmented": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 72.57962268578508
+    },
+    "group_8_control": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 537.8673742425334
+    },
+    "group_8_augmented": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 560.9178216180284
+    },
+    "layer_2_control": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 20.58908711531086
+    },
+    "layer_2_augmented": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 25.45928572173327
+    },
+    "layer_4_control": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 29.43197528228114
+    },
+    "layer_4_augmented": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 34.571048946255274
+    },
+    "layer_8_control": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 489.5117081331814
+    },
+    "layer_8_augmented": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 520.6042271600472
+    },
+    "neuron_2_control": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 81.09021389292366
+    },
+    "neuron_2_augmented": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 82.07381963188051
+    },
+    "neuron_4_control": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 79.71598939956675
+    },
+    "neuron_4_augmented": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 80.92847571317695
+    },
+    "neuron_8_control": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 581.7472655145261
+    },
+    "neuron_8_augmented": {
+      "rank_deficient": 0,
+      "max_full_rank_condition": 604.3309762476554
+    }
+  },
+  "checkpoints": {
+    "gpt2": {
+      "control_over_augmented": {
+        "point": 1.1432111028836474,
+        "ci95": [
+          1.1104386450155928,
+          1.1848924308008126
+        ],
+        "valid": 2000
+      },
+      "equal_size_control_over_augmented": {
+        "point": 1.10481252543288,
+        "ci95": [
+          1.0519651617158152,
+          1.1764553762301033
+        ],
+        "valid": 2000
+      },
+      "max_abs_log_replay_error": 1.9317880628477724e-14,
+      "n": 9472,
+      "excluded": 0
+    },
+    "pythia": {
+      "control_over_augmented": {
+        "point": 1.1300426246721305,
+        "ci95": [
+          1.1052136347701247,
+          1.1625864767367942
+        ],
+        "valid": 2000
+      },
+      "equal_size_control_over_augmented": {
+        "point": 1.0885472024313605,
+        "ci95": [
+          1.063386453422543,
+          1.1204004255586435
+        ],
+        "valid": 2000
+      },
+      "max_abs_log_replay_error": 3.4638958368304884e-14,
+      "n": 9472,
+      "excluded": 0
+    },
+    "smol": {
+      "control_over_augmented": {
+        "point": 1.2245550386942194,
+        "ci95": [
+          1.1850862043691266,
+          1.269893946132528
+        ],
+        "valid": 2000
+      },
+      "equal_size_control_over_augmented": {
+        "point": 1.1555402587413441,
+        "ci95": [
+          1.1196614028990932,
+          1.1948137651765272
+        ],
+        "valid": 2000
+      },
+      "max_abs_log_replay_error": 3.730349362740526e-14,
+      "n": 9472,
+      "excluded": 0
+    },
+    "qwen": {
+      "control_over_augmented": {
+        "point": 1.1286153524935056,
+        "ci95": [
+          1.1106911268158985,
+          1.150867872440735
+        ],
+        "valid": 2000
+      },
+      "equal_size_control_over_augmented": {
+        "point": 1.0911698448757188,
+        "ci95": [
+          1.073261573012643,
+          1.1154199996675378
+        ],
+        "valid": 2000
+      },
+      "max_abs_log_replay_error": 2.7533531010703882e-14,
+      "n": 9472,
+      "excluded": 0
+    }
+  }
+}

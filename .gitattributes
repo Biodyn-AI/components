@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+# The experiment and distribution checksums apply to the exact archived bytes.
+archive/** -text
+archive/**/*.json -diff

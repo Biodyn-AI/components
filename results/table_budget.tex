@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\caption{\textbf{What a quarter of the checks found.} Among 9,216 candidates per checkpoint we checked 2,304. The first two pairs of columns give percentages of total score error and total variation (TV) captured. The last three columns count wrong winners found and all wrong winners available. C uses the control prediction and B adds balance. Higher capture is better.}
+\label{tab:budget}
+\centering\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Score error (\%)} & \multicolumn{2}{c}{TV (\%)} & \multicolumn{3}{c}{Wrong winners}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+Model & C & B & C & B & C & B & Available\\
+\midrule
+GPT-2 small & 50.5 & 53.9 & 50.4 & 54.0 & 319 & 343 & 612\\
+Pythia-410M & 40.6 & 42.0 & 41.7 & 43.7 & 202 & 208 & 477\\
+SmolLM2-360M & 43.3 & 47.0 & 45.1 & 49.0 & 151 & 165 & 356\\
+Qwen3-0.6B & 43.2 & 44.7 & 45.9 & 47.4 & 158 & 160 & 320\\
+\bottomrule
+\end{tabular}
+\end{table}

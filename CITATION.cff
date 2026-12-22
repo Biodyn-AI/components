@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this version of the replication materials when using the code or measurements."
+type: software
+title: "When do the effects of removing language model components add up?"
+version: 1.0.0
+authors:
+  - family-names: Kendiukhov
+    given-names: Ihor
+repository-code: "https://github.com/Biodyn-AI/components"
+keywords:
+  - language models
+  - mechanistic interpretability
+  - component ablation
+  - reproducibility

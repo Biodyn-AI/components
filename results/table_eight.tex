@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\caption{\textbf{Corrections for eight edits on Wikipedia.} Each cell uses 64 articles. F and H give pooled RMS error after the full and half steps divided by the uncorrected error. Smaller is better. The last column gives correct block-removal winners out of 64 in the order uncorrected, full, half.}
+\label{tab:eight}
+\centering\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrrrrc@{}}
+\toprule
+&\multicolumn{2}{c}{Heads}&\multicolumn{2}{c}{Channel}&\multicolumn{2}{c}{Group}&\multicolumn{2}{c}{Blocks}& Block hits\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Model & F & H & F & H & F & H & F & H & None / F / H\\
+\midrule
+GPT-2 small & 0.68 & 0.59 & 0.35 & 0.48 & 0.47 & 0.61 & 1.56 & 0.92 & 9 / 13 / 13\\
+Pythia-410M & 0.31 & 0.52 & 0.34 & 0.52 & 0.50 & 0.54 & 1.40 & 0.79 & 19 / 21 / 30\\
+SmolLM2-360M & 0.21 & 0.53 & 0.27 & 0.53 & 0.39 & 0.57 & 1.22 & 0.82 & 29 / 30 / 31\\
+Qwen3-0.6B & 0.41 & 0.59 & 0.36 & 0.55 & 0.47 & 0.52 & 1.29 & 0.81 & 26 / 31 / 34\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\caption{\textbf{Exact replacement tokens on Wikipedia.} Addition and copying are scored on the same actual switches. The subset counts hits among actual switches for which every individual edit left the winner unchanged. Calls are switches predicted by addition. The last column gives the change in precision in percentage points when ranking calls by $U$ compared with $E^2$ after dividing both by the adjusted gap and retaining half within each kind and count.}
+\label{tab:switch}
+\centering\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrc@{}}
+\toprule
+Model & Hits / switches & Copy hits & Subset & Calls & Change [95\% interval]\\
+\midrule
+GPT-2 small & 960/1543 & 908 & 97/174 & 1504 & $-0.5 [-2.0, +1.7]$\\
+Pythia-410M & 929/1321 & 785 & 133/227 & 1340 & $-0.7 [-2.6, +0.6]$\\
+SmolLM2-360M & 1085/1373 & 937 & 116/196 & 1375 & $+1.5 [-0.7, +3.5]$\\
+Qwen3-0.6B & 734/1015 & 596 & 112/180 & 1011 & $-1.3 [-3.0, +0.9]$\\
+\bottomrule
+\end{tabular}
+\end{table}
