@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from math import isclose
 import os
+import platform
 from pathlib import Path
 import shutil
 import subprocess
@@ -65,6 +66,20 @@ def compare(expected, observed, field='report'):
                      f'Expected {str(expected)[:100]}, received {str(observed)[:100]}')
 
 
+def check_forest(archived, refit, *, linux_x86):
+    """Both platforms must reproduce the published point ratios at three decimals."""
+    reference = archived
+    if linux_x86:
+        reference = json.loads((ROOT/'results/reference/forest-linux-x86_64.json').read_bytes())
+    compare(reference, refit, 'tree_check')
+    for tag in MODELS:
+        original = archived[tag]['ratio']['point']
+        measured = refit[tag]['ratio']['point']
+        if round(original, 3) != round(measured, 3):
+            raise ValueError(f'Forest advantage changed at published precision for {tag}')
+        print(f'{tag} forest ratio, archived {original:.6f}, refitted {measured:.6f}')
+
+
 def summary(report):
     """Flatten the main Wikipedia comparisons. Shares are fractions, not percentages."""
     for tag, name in MODELS.items():
@@ -97,7 +112,12 @@ def reproduce(work, forest_python):
         python = forest_python if name == 'tree_check' else sys.executable
         raw = subprocess.check_output([python, name+'.py'], cwd=folder)
         target = folder/(name+'.json')
-        compare(json.loads(target.read_bytes()), json.loads(raw), name)
+        expected, observed = json.loads(target.read_bytes()), json.loads(raw)
+        if name == 'tree_check':
+            linux_x86 = sys.platform == 'linux' and platform.machine() == 'x86_64'
+            check_forest(expected, observed, linux_x86=linux_x86)
+        else:
+            compare(expected, observed, name)
         target.write_bytes(raw)
 
     if not forest_python:
@@ -115,7 +135,9 @@ def reproduce(work, forest_python):
     with (output/'wikipedia.csv').open('w', newline='', encoding='utf-8') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()
-        writer.writerows(rows)
+        # Last-bit arithmetic differences across CPUs should not alter the CSV.
+        for row in rows:
+            writer.writerow({k: round(v, 12) if isinstance(v, float) else v for k, v in row.items()})
     print(f'{len(reports)} reports matched. Tables, figures and CSV are in {output}.')
 
 

@@ -9,7 +9,7 @@ python3.10 reproduce.py --check
 python3.10 -m unittest discover -s tests -v
 ```
 
-Expect 161 archived files and 105 experiment commitments. The five tests include checks for damaged records and an independent calculation of the Wikipedia factors and switch counts directly from 37,888 paired rows. See [the data guide](data.md) to work with those records yourself.
+Expect 161 archived files and 105 experiment commitments. The six tests include checks for damaged records and an independent calculation of the Wikipedia factors and switch counts directly from 37,888 paired rows. See [the data guide](data.md) to work with those records yourself.
 
 ## 2. Reanalyze the measured runs
 
@@ -46,16 +46,23 @@ python reproduce.py --forest-python .venv-forest/bin/python
 
 This checks all seven reports. The original forest fit used Python 3.8.18. We also verified the pinned forest dependencies on Python 3.10. The runner compares every field, requiring matching structures and exact counts. It allows relative differences up to `1e-7` or absolute differences up to `1e-9` for floating-point values. Font rendering and PDF metadata can vary by platform.
 
-For an exact local comparison of the tabular outputs, use
+The CSV is rounded to 12 decimal places. The archived reports retain full precision. To compare the published tables, run the default command first so the sensitivity table uses the original forest fit.
 
 ```bash
+python reproduce.py
 diff -u results/wikipedia.csv build/wikipedia.csv
 for file in results/table_*.tex; do
     diff -u "$file" "build/$(basename "$file")"
 done
 ```
 
-[Continuous integration](../.github/workflows/reproduce.yml) runs the integrity checks, recomputes all seven reports and compares the tables and CSV on Linux. It does not download the model checkpoints.
+### Platform differences in the optional forest fit
+
+The same seeded scikit-learn training code gave slightly different forest predictions on Apple Silicon and Linux x86-64. The largest observed difference in a control-to-balance ratio was 0.000264. Each of the four point ratios agrees to the three decimals in the paper. Three confidence interval endpoints change at the last displayed decimal. The [platform comparison](../results/reference/README.md) shows the values and the source of the Linux reference.
+
+The optional refit checks the full numerical report against the Linux reference on Linux x86-64 and the original archived report elsewhere. It also checks the published point ratios directly on every platform. A refit writes its own measured values into the generated sensitivity table. An untested platform can fail this strict check. The default analysis works from the original forest report.
+
+[Continuous integration](../.github/workflows/reproduce.yml) runs on Ubuntu for each push to main and each pull request. The manual workflow also offers a macOS runner. It checks the six main reports, the independent forest refit, the published table files and the CSV. It does not download model checkpoints.
 
 ## 3. Run the original tests or repeat inference
 

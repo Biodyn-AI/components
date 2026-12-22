@@ -4,17 +4,21 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner for the reproduction check
+        type: choice
+        options:
+          - ubuntu-24.04
+          - macos-15
+        default: ubuntu-24.04
 
 permissions:
   contents: read
 
 jobs:
   reproduce:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04, macos-15]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ inputs.runner || 'ubuntu-24.04' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -41,8 +45,7 @@ jobs:
           for table in results/table_*.tex; do
             diff -u "$table" "build/$(basename "$table")"
           done
-      - name: Record the independent forest refit
-        if: always()
+      - name: Verify the independent forest refit and published factor ratios
         run: |
           study=archive/idea2/expansion/pythia_trace/composition/frontiers/larger
           .venv-forest/bin/python "$study/tree_check.py" > forest.json
@@ -50,7 +53,10 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          from reproduce import ARCHIVE, STUDY, compare
+          import platform
+          import sys
+          from reproduce import ARCHIVE, STUDY, check_forest
           reference = json.loads((ARCHIVE/STUDY/'larger/tree_check.json').read_bytes())
-          compare(reference, json.loads(Path('forest.json').read_bytes()), 'forest')
+          linux_x86 = sys.platform == 'linux' and platform.machine() == 'x86_64'
+          check_forest(reference, json.loads(Path('forest.json').read_bytes()), linux_x86=linux_x86)
           PY

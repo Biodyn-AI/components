@@ -17,6 +17,8 @@ A factor ratio above one favors the regression with balance. Raw root mean squar
 
 ![Factor ratios by number of removals, with most estimates above one and the largest benefits at two edits](Figure_1.png)
 
+The [cross-platform check](reference/README.md) compares optional random forest refits on Apple Silicon and Linux x86-64. All four point ratios agree to the three decimals shown in the paper.
+
 The three series compare two, four and eight edits. Pairs account for 28 of the 37 sets within each edit kind. The [refitting analysis](../archive/idea2/expansion/pythia_trace/composition/frontiers/larger/training_sensitivity.json) also weights the three counts equally and resamples the 16 training books.
 
 ## What should be checked directly?

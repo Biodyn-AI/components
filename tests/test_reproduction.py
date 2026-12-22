@@ -7,7 +7,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from reproduce import ARCHIVE, MODELS, ROOT, STUDY, check_archive, compare, summary
+from reproduce import ARCHIVE, MODELS, ROOT, STUDY, check_archive, check_forest, compare, summary
 
 
 class ResearchRecords(unittest.TestCase):
@@ -43,6 +43,21 @@ class ResearchRecords(unittest.TestCase):
             for predictor, column in [('control', 'control_factor'), ('augmented', 'balance_factor')]:
                 loss = math.fsum(abs(math.log(p['scale'][predictor]/o['residual'])) for p, o in rows)
                 self.assertAlmostEqual(math.exp(loss/len(rows)), float(reference[model][column]))
+
+    def test_forest_reference_and_published_ratios(self):
+        mac = json.loads((ARCHIVE/STUDY/'larger/tree_check.json').read_bytes())
+        linux = json.loads((ROOT/'results/reference/forest-linux-x86_64.json').read_bytes())
+        for tag in MODELS:
+            for records in (mac, linux):
+                row = records[tag]
+                self.assertAlmostEqual(row['control']/row['balance'], row['ratio']['point'])
+                self.assertEqual(row['ratio']['valid'], 2000)
+                self.assertGreater(row['ratio']['ci95'][0], 1)
+        check_forest(mac, linux, linux_x86=True)
+        check_forest(mac, mac, linux_x86=False)
+        linux['gpt2']['ratio']['point'] += 0.00001
+        with self.assertRaises(ValueError):
+            check_forest(mac, linux, linux_x86=True)
 
     def test_numeric_comparison(self):
         report = {'ratio': [1.01, 1.12], 'agreed': True}
